@@ -2,14 +2,26 @@ package com.devsuperior.dscommerce.dto;
 
 import com.devsuperior.dscommerce.entities.Product;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import jakarta.validation.constraints.*;
 
 @JsonPropertyOrder({"id", "name", "description", "price", "imgUrl"})
 public class ProductDTO {
 
     private Long id;
+
+    @NotNull //Verifies if the name attribute is sent in the payload
+    @NotEmpty //Verifies if the name attribute is empty, example: "name": ""
+    @NotBlank(message = "Required field!") //Verifies if the name attribute contains blank spaces, example: "name": "  "
+    @Size(min = 3, max = 80, message = "Name must be between 3 and 80 characters!")
     private String name;
+
+    @NotBlank(message = "Required field!") //Verifies if the name attribute contains blank spaces, example: "description": "  "
+    @Size(min = 10, message = "Description must have at least 10 characters!")
     private String description;
+
+    @Positive(message = "Price must contain positive value!")
     private Double price;
+
     private String imgUrl;
 
     public ProductDTO() {

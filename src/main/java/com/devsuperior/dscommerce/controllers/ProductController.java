@@ -2,6 +2,7 @@ package com.devsuperior.dscommerce.controllers;
 
 import com.devsuperior.dscommerce.dto.ProductDTO;
 import com.devsuperior.dscommerce.services.ProductService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -35,7 +36,9 @@ public class ProductController {
     }
 
     @PostMapping
-    public ResponseEntity<ProductDTO> insertProduct(@RequestBody ProductDTO productDTO) {
+    // @Valid forces application to verify if DTO received within controller is passing through DTO bean validations
+    // @Valid must be placed before @RequestBody Product DTO
+    public ResponseEntity<ProductDTO> insertProduct(@Valid @RequestBody ProductDTO productDTO) {
         productDTO = productService.insertProduct(productDTO);
         //Takes the same /product route  and insert on it the product id
         URI uri = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}")
@@ -46,8 +49,10 @@ public class ProductController {
     }
 
     @PutMapping(value = "/{id}")
+    // @Valid forces application to verify if DTO received within controller is passing through DTO bean validations
+    // @Valid must be placed before @RequestBody Product DTO
     public ResponseEntity<ProductDTO> updateProduct(@PathVariable Long id,
-                                                    @RequestBody ProductDTO productDTO) {
+                                                    @Valid @RequestBody ProductDTO productDTO) {
         productDTO = productService.updateProduct(id, productDTO);
         return ResponseEntity.ok(productDTO);
     }
